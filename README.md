@@ -31,3 +31,26 @@ python -m weather_app.cli compare
 python -m weather_app.cli --db pg show --country Ukraine --date 2024-05-16
 alembic -x db=mysql current
 ```
+
+## Результат: PostgreSQL vs MySQL
+
+Повний прогін на датасеті Kaggle (версія 1105, 170 733 рядки): обидві БД пройшли міграції 0001 → 0002 → 0003,
+відкат до 0001 і повторне накочування до head без втрати даних. Вивід команди `compare`:
+
+```
+######## Comparison PostgreSQL vs MySQL ########
+                      PostgreSQL         MySQL
+stage               split+go_outside  split+go_outside  =
+weather_rows              170733        170733  =
+countries                    211           211  =
+sum_wind_kph           2164110.8     2164110.8  =
+air_quality_rows          170733        170733  =
+sum_pm2_5              3840222.4     3840222.4  =
+go_outside_yes            142376        142376  =
+go_outside_no              28355         28355  =
+go_outside_null                2             2  =
+
+Бази однакові.
+```
+
+Повний журнал запуску — [`run_log.txt`](run_log.txt).

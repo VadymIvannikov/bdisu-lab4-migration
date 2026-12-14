@@ -1,0 +1,235 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Етап 1: одна таблиця weather — усі вибрані колонки в одній купі, включно зі станом повітря.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Етап 2 (рефакторинг): колонки стану повітря переносяться в окрему таблицю air_quality.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Етап 3: булева колонка «Чи варто виходити на вулицю» в таблиці air_quality.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0003 -> 0002, Етап 3: булева колонка «Чи варто виходити на вулицю» в таблиці air_quality.
+INFO  [alembic.runtime.migration] Running downgrade 0002 -> 0001, Етап 2 (рефакторинг): колонки стану повітря переносяться в окрему таблицю air_quality.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Етап 2 (рефакторинг): колонки стану повітря переносяться в окрему таблицю air_quality.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Етап 3: булева колонка «Чи варто виходити на вулицю» в таблиці air_quality.
+######## PostgreSQL: повний прогін міграцій ########
+створено базу weather
+
+[0] downgrade base — починаємо з порожньої схеми
+--- після downgrade base
+    stage            empty
+
+[1] upgrade 0001 — таблиця weather, усе в одній купі
+  імпортовано 5000 рядків...
+  імпортовано 10000 рядків...
+  імпортовано 15000 рядків...
+  імпортовано 20000 рядків...
+  імпортовано 25000 рядків...
+  імпортовано 30000 рядків...
+  імпортовано 35000 рядків...
+  імпортовано 40000 рядків...
+  імпортовано 45000 рядків...
+  імпортовано 50000 рядків...
+  імпортовано 55000 рядків...
+  імпортовано 60000 рядків...
+  імпортовано 65000 рядків...
+  імпортовано 70000 рядків...
+  імпортовано 75000 рядків...
+  імпортовано 80000 рядків...
+  імпортовано 85000 рядків...
+  імпортовано 90000 рядків...
+  імпортовано 95000 рядків...
+  імпортовано 100000 рядків...
+  імпортовано 105000 рядків...
+  імпортовано 110000 рядків...
+  імпортовано 115000 рядків...
+  імпортовано 120000 рядків...
+  імпортовано 125000 рядків...
+  імпортовано 130000 рядків...
+  імпортовано 135000 рядків...
+  імпортовано 140000 рядків...
+  імпортовано 145000 рядків...
+  імпортовано 150000 рядків...
+  імпортовано 155000 рядків...
+  імпортовано 160000 рядків...
+  імпортовано 165000 рядків...
+  імпортовано 170000 рядків...
+    імпорт CSV: 170733 рядків за 28.1 с (пропущено 0; у CSV 41 колонок, в ORM описано лише потрібні)
+--- етап 1
+    stage            one_table
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    sum_pm2_5        3840222.4
+
+[2] upgrade 0002 — стан повітря переноситься в окрему таблицю air_quality
+--- етап 2
+    stage            split
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    air_quality_rows 170733
+    sum_pm2_5        3840222.4
+    перевірка збереження даних: OK, нічого не втрачено
+
+[3] upgrade 0003 — колонка should_go_outside
+    сервісний шар заповнив should_go_outside у 170733 рядках
+--- етап 3 (кінцевий)
+    stage            split+go_outside
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    air_quality_rows 170733
+    sum_pm2_5        3840222.4
+    go_outside_yes   142376
+    go_outside_no    28355
+    go_outside_null  2
+
+[4] перевірка відкату: downgrade 0001 і знову upgrade head
+--- після downgrade до 0001
+    stage            one_table
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    sum_pm2_5        3840222.4
+    дані після відкату: OK
+--- знову head
+    stage            split+go_outside
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    air_quality_rows 170733
+    sum_pm2_5        3840222.4
+    go_outside_yes   142376
+    go_outside_no    28355
+    go_outside_null  2
+
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Етап 1: одна таблиця weather — усі вибрані колонки в одній купі, включно зі станом повітря.
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Етап 2 (рефакторинг): колонки стану повітря переносяться в окрему таблицю air_quality.
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Етап 3: булева колонка «Чи варто виходити на вулицю» в таблиці air_quality.
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0003 -> 0002, Етап 3: булева колонка «Чи варто виходити на вулицю» в таблиці air_quality.
+INFO  [alembic.runtime.migration] Running downgrade 0002 -> 0001, Етап 2 (рефакторинг): колонки стану повітря переносяться в окрему таблицю air_quality.
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, Етап 2 (рефакторинг): колонки стану повітря переносяться в окрему таблицю air_quality.
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, Етап 3: булева колонка «Чи варто виходити на вулицю» в таблиці air_quality.
+######## MySQL: повний прогін міграцій ########
+створено базу weather
+
+[0] downgrade base — починаємо з порожньої схеми
+--- після downgrade base
+    stage            empty
+
+[1] upgrade 0001 — таблиця weather, усе в одній купі
+  імпортовано 5000 рядків...
+  імпортовано 10000 рядків...
+  імпортовано 15000 рядків...
+  імпортовано 20000 рядків...
+  імпортовано 25000 рядків...
+  імпортовано 30000 рядків...
+  імпортовано 35000 рядків...
+  імпортовано 40000 рядків...
+  імпортовано 45000 рядків...
+  імпортовано 50000 рядків...
+  імпортовано 55000 рядків...
+  імпортовано 60000 рядків...
+  імпортовано 65000 рядків...
+  імпортовано 70000 рядків...
+  імпортовано 75000 рядків...
+  імпортовано 80000 рядків...
+  імпортовано 85000 рядків...
+  імпортовано 90000 рядків...
+  імпортовано 95000 рядків...
+  імпортовано 100000 рядків...
+  імпортовано 105000 рядків...
+  імпортовано 110000 рядків...
+  імпортовано 115000 рядків...
+  імпортовано 120000 рядків...
+  імпортовано 125000 рядків...
+  імпортовано 130000 рядків...
+  імпортовано 135000 рядків...
+  імпортовано 140000 рядків...
+  імпортовано 145000 рядків...
+  імпортовано 150000 рядків...
+  імпортовано 155000 рядків...
+  імпортовано 160000 рядків...
+  імпортовано 165000 рядків...
+  імпортовано 170000 рядків...
+    імпорт CSV: 170733 рядків за 17.7 с (пропущено 0; у CSV 41 колонок, в ORM описано лише потрібні)
+--- етап 1
+    stage            one_table
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    sum_pm2_5        3840222.4
+
+[2] upgrade 0002 — стан повітря переноситься в окрему таблицю air_quality
+--- етап 2
+    stage            split
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    air_quality_rows 170733
+    sum_pm2_5        3840222.4
+    перевірка збереження даних: OK, нічого не втрачено
+
+[3] upgrade 0003 — колонка should_go_outside
+    сервісний шар заповнив should_go_outside у 170733 рядках
+--- етап 3 (кінцевий)
+    stage            split+go_outside
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    air_quality_rows 170733
+    sum_pm2_5        3840222.4
+    go_outside_yes   142376
+    go_outside_no    28355
+    go_outside_null  2
+
+[4] перевірка відкату: downgrade 0001 і знову upgrade head
+--- після downgrade до 0001
+    stage            one_table
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    sum_pm2_5        3840222.4
+    дані після відкату: OK
+--- знову head
+    stage            split+go_outside
+    weather_rows     170733
+    countries        211
+    sum_wind_kph     2164110.8
+    air_quality_rows 170733
+    sum_pm2_5        3840222.4
+    go_outside_yes   142376
+    go_outside_no    28355
+    go_outside_null  2
+
+######## Comparison PostgreSQL vs MySQL ########
+                      PostgreSQL         MySQL
+stage             split+go_outsidesplit+go_outside  =
+weather_rows              170733        170733  =
+countries                    211           211  =
+sum_wind_kph           2164110.8     2164110.8  =
+air_quality_rows          170733        170733  =
+sum_pm2_5              3840222.4     3840222.4  =
+go_outside_yes            142376        142376  =
+go_outside_no              28355         28355  =
+go_outside_null                2             2  =
+
+Бази однакові.
